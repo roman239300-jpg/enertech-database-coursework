@@ -1,0 +1,23 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.36, ranksep=0.65, splines=polyline];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [dir=none, fontname="DejaVu Sans", fontsize=11, color="#526b83", labeldistance=1.5];
+{rank=same; projects; contractors; equipment_types;}
+{rank=same; incidents; equipment;}
+{rank=same; payments; documents;}
+projects [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#8aa2b9"><TR><TD BGCOLOR="#18364f"><FONT COLOR="white"><B>Объект строительства</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">Код объекта</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">Название объекта</TD></TR></TABLE>>];
+contractors [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#8aa2b9"><TR><TD BGCOLOR="#18364f"><FONT COLOR="white"><B>Контрагент</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">Стабильный код собственника</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">Текущее название</TD></TR></TABLE>>];
+equipment_types [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#8aa2b9"><TR><TD BGCOLOR="#18364f"><FONT COLOR="white"><B>Тип техники</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">Название типа</TD></TR></TABLE>>];
+equipment [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#8aa2b9"><TR><TD BGCOLOR="#18364f"><FONT COLOR="white"><B>Единица техники</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">Условный регистрационный номер</TD></TR></TABLE>>];
+incidents [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#8aa2b9"><TR><TD BGCOLOR="#18364f"><FONT COLOR="white"><B>Инцидент</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">Дата повреждения</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">Краткое описание</TD></TR></TABLE>>];
+claims [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#8aa2b9"><TR><TD BGCOLOR="#18364f"><FONT COLOR="white"><B>Заявка на возмещение</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">Оцененная стоимость ущерба, руб.</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">Согласованная сумма</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">Дата согласования</TD></TR></TABLE>>];
+payments [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#8aa2b9"><TR><TD BGCOLOR="#18364f"><FONT COLOR="white"><B>Поступление денег</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">Дата поступления от заказчика</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">Сумма поступления, руб.</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">Уникальный номер платежной записи</TD></TR></TABLE>>];
+documents [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#8aa2b9"><TR><TD BGCOLOR="#18364f"><FONT COLOR="white"><B>Документ заявки</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">Вид обязательного документа</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">Дата получения документа</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">Примечание для поиска</TD></TR></TABLE>>];
+projects -> incidents [taillabel="1", headlabel="0..*"];
+contractors -> equipment [taillabel="1", headlabel="0..*"];
+equipment_types -> equipment [taillabel="1", headlabel="0..*"];
+incidents -> claims [taillabel="1", headlabel="0..*"];
+equipment -> claims [taillabel="1", headlabel="0..*"];
+claims -> payments [taillabel="1", headlabel="0..*"];
+claims -> documents [taillabel="1", headlabel="0..4"];
+}

@@ -1,0 +1,6 @@
+DO
+ function_tests | checked_cases 
+----------------+---------------
+ OK             |             8
+(1 строка)
+

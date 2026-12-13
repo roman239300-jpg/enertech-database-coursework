@@ -1,0 +1,8 @@
+digraph G { graph [rankdir=TB,bgcolor="white",nodesep=.35,ranksep=.6,pad=.2]; node [shape=box,style="rounded,filled",fontname="DejaVu Sans",color="#7893a8",fillcolor="#f1f5f8",fontsize=13,margin=.2]; edge [dir=none,color="#526b83",fontname="DejaVu Sans",fontsize=11];
+{rank=same; p; c; t;}
+p [label="dim_project\nPK project_key\nproject_id, project_name"];
+c [label="dim_contractor (SCD-2)\nPK contractor_key\ncontractor_id, name\nvalid_from, valid_to"];
+t [label="dim_type\nPK type_key\ntype_id, type_name"];
+f [label="fact_claim\nPK claim_id | FK project_key, contractor_key, type_key\nincident_on, snapshot_on\nassessed_amount, approved_amount, paid_amount, doc_count",fillcolor="#d9ebec",color="#117c83"];
+p -> f [taillabel="1",headlabel="0..*"]; c -> f [taillabel="1",headlabel="0..*"]; t -> f [taillabel="1",headlabel="0..*"];
+}

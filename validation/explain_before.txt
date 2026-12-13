@@ -1,0 +1,36 @@
+                                              QUERY PLAN                                               
+-------------------------------------------------------------------------------------------------------
+ Seq Scan on payments  (cost=0.00..42.06 rows=2 width=29) (actual time=0.053..0.103 rows=3.00 loops=1)
+   Filter: (paid_on = '2025-03-15'::date)
+   Rows Removed by Filter: 2082
+   Buffers: shared hit=16
+ Planning:
+   Buffers: shared hit=35
+ Planning Time: 0.798 ms
+ Execution Time: 0.112 ms
+(8 строк)
+
+                                             QUERY PLAN                                              
+-----------------------------------------------------------------------------------------------------
+ Seq Scan on claims  (cost=0.00..48.00 rows=2 width=28) (actual time=0.068..0.149 rows=2.00 loops=1)
+   Filter: ((approved_amount IS NOT NULL) AND (approved_on = '2025-03-15'::date))
+   Rows Removed by Filter: 2398
+   Buffers: shared hit=18
+ Planning:
+   Buffers: shared hit=30
+ Planning Time: 0.667 ms
+ Execution Time: 0.156 ms
+(8 строк)
+
+                                                  QUERY PLAN                                                  
+--------------------------------------------------------------------------------------------------------------
+ Seq Scan on documents  (cost=0.00..2410.62 rows=44 width=56) (actual time=0.182..25.831 rows=109.00 loops=1)
+   Filter: (to_tsvector('russian'::regconfig, note) @@ '''РїРѕРІС‚РѕСЂРЅ'''::tsquery)
+   Rows Removed by Filter: 8701
+   Buffers: shared hit=98
+ Planning:
+   Buffers: shared hit=51
+ Planning Time: 2.018 ms
+ Execution Time: 25.847 ms
+(8 строк)
+

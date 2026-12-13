@@ -1,0 +1,10 @@
+\echo Q01
+\ir 01.sql
+\echo Q02
+\ir 02.sql
+\echo Q03
+\ir 03.sql
+\echo Q04
+\ir 04.sql
+\echo Q05
+\ir 05.sql

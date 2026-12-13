@@ -1,0 +1,23 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad=0.2, nodesep=0.22, ranksep=0.43, splines=polyline];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [dir=none, fontname="DejaVu Sans", fontsize=11, color="#526b83", labeldistance=1.5];
+{rank=same; projects; contractors; equipment_types;}
+{rank=same; incidents; equipment;}
+{rank=same; payments; documents;}
+projects [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#8aa2b9"><TR><TD BGCOLOR="#18364f"><FONT COLOR="white"><B>projects · Объект строительства</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">PK project_id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">UQ project_code</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">name</TD></TR></TABLE>>];
+contractors [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#8aa2b9"><TR><TD BGCOLOR="#18364f"><FONT COLOR="white"><B>contractors · Контрагент</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">PK contractor_id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">UQ contractor_code</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">name</TD></TR></TABLE>>];
+equipment_types [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#8aa2b9"><TR><TD BGCOLOR="#18364f"><FONT COLOR="white"><B>equipment_types · Тип техники</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">PK type_id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">UQ name</TD></TR></TABLE>>];
+equipment [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#8aa2b9"><TR><TD BGCOLOR="#18364f"><FONT COLOR="white"><B>equipment · Единица техники</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">PK equipment_id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">UQ reg_no</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">FK contractor_id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">FK type_id</TD></TR></TABLE>>];
+incidents [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#8aa2b9"><TR><TD BGCOLOR="#18364f"><FONT COLOR="white"><B>incidents · Инцидент</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">PK incident_id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">FK project_id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">incident_on</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">description</TD></TR></TABLE>>];
+claims [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#8aa2b9"><TR><TD BGCOLOR="#18364f"><FONT COLOR="white"><B>claims · Заявка на возмещение</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">PK claim_id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">FK incident_id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">FK equipment_id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">assessed_amount</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">approved_amount</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">approved_on</TD></TR></TABLE>>];
+payments [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#8aa2b9"><TR><TD BGCOLOR="#18364f"><FONT COLOR="white"><B>payments · Поступление денег</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">PK payment_id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">FK claim_id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">paid_on</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">amount</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">UQ reference</TD></TR></TABLE>>];
+documents [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#8aa2b9"><TR><TD BGCOLOR="#18364f"><FONT COLOR="white"><B>documents · Документ заявки</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">PK document_id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">FK claim_id</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">doc_type</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">received_on</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f1f5f8">note</TD></TR></TABLE>>];
+projects -> incidents [taillabel="1", headlabel="0..*"];
+contractors -> equipment [taillabel="1", headlabel="0..*"];
+equipment_types -> equipment [taillabel="1", headlabel="0..*"];
+incidents -> claims [taillabel="1", headlabel="0..*"];
+equipment -> claims [taillabel="1", headlabel="0..*"];
+claims -> payments [taillabel="1", headlabel="0..*"];
+claims -> documents [taillabel="1", headlabel="0..4"];
+}
